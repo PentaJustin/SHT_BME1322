@@ -32,6 +32,7 @@ dist/
 .vscode/
 
 # macOS metadata
+__MACOSX/
 .DS_Store
 ._*
 .AppleDouble/
