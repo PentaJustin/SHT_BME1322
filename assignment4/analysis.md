@@ -1,0 +1,15 @@
+# Classification and regression: discussion answers
+
+WangYihao 2023531015
+
+### 1. Linear or RBF kernel?
+
+The selected linear SVM reaches AUC 0.9112, compared with 0.9100 for the selected RBF SVM. At the fixed baseline settings, their AUCs are 0.9105 and 0.8975, respectively. RBF tuning adds 0.0125, whereas replacing the baseline linear kernel with the default RBF kernel changes AUC by -0.0130, so appropriate tuning helps more than that increase in flexibility. The small remaining difference suggests that a nearly linear ranking already captures much useful structure, without establishing a truly linear data-generating mechanism. With C=1 and gamma=10, training AUC is 1.0000 but validation AUC falls to 0.7120. In $K(x,x')=\exp(-\gamma\lVert x-x'\rVert^2)$, large gamma makes similarities vanish outside tiny neighborhoods, allowing training examples to become isolated islands. Nested confirmation gives linear/RBF AUCs 0.9043/0.8977; these fixed-fold comparisons support a cautious preference rather than a universal ranking.
+
+### 2. Do the two task lines agree?
+
+Ridge reaches R² 0.5243, MAE 0.6338, while the selected tree reaches R² 0.2921, MAE 0.7121. The classification comparison also favors the linear kernel slightly, with AUC 0.9112 against 0.9100. Quadratic ridge reaches only R² 0.3788, despite scanning stronger penalties. Both task lines therefore suggest that flexible nonlinear fits add variance faster than useful information on these 303 records. This agreement concerns stable predictive structure, while ordinal numeric coding and the small sample constrain its interpretation. The feature ablation is model dependent: removing ca/thal changes the selected tree's R² from 0.2921 to 0.3376, while ridge falls to 0.3885. Classification accuracy and regression R² measure different targets, so their numerical magnitudes cannot establish which task is easier.
+
+### 3. Can regression serve as classification?
+
+The selected ridge predictions achieve classification AUC 0.9099, close to the selected linear SVM's 0.9112. At threshold 0.5, ridge gives accuracy 0.7756 and F1 0.7894, below the SVM's 0.8448 and 0.8219. At threshold 1.0, ridge instead gives accuracy 0.8513 and F1 0.8283, exceeding those SVM values on these folds. Thus an inferior fixed-threshold classifier can remain a competitive ranker, and the comparison depends on the decision rule. Across thresholds 0.3, 0.5, 0.7, and 1.0, ridge's continuous-score AUC stays 0.9099 because thresholding does not enter that calculation. The relation $E[\mathrm{num}\mid X]=P(\mathrm{num}>0\mid X)E[\mathrm{num}\mid\mathrm{num}>0,X]$ explains why severity predictions can rank disease presence, while also allowing severity among positive cases to distort that ranking. Squared-error fitting gives severe grades more influence and does not produce calibrated disease probabilities or optimize the binary boundary. These threshold comparisons are descriptive; choosing a deployment threshold would require training-only validation and an explicit cost tradeoff.
