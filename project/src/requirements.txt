@@ -1,0 +1,11 @@
+# 功能：固定本项目直接依赖。用法：python -m pip install -r src/requirements.txt。
+# 实现与输出：pip 按版本安装至当前 Python 3.13.7 环境，覆盖核心、界面、评测和测试。
+matplotlib==3.11.2
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==3.1.2
+plotly==7.2.0
+pyarrow==26.0.1
+pytest==9.2.0
+scipy==1.18.1
+streamlit==1.68.0
